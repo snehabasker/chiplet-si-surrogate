@@ -26,6 +26,8 @@ class ChannelResult:
     L: np.ndarray  # (2, 2) H/m external
     z_even: float
     z_odd: float
+    eeff_even: float = float("nan")  # effective permittivity of the even / odd mode
+    eeff_odd: float = float("nan")
 
     @property
     def il_db(self) -> np.ndarray:
@@ -74,8 +76,10 @@ def simulate(
     S = mtl_sparams(freqs, Z, Y, g.length, z_ref=z_ref)
 
     ce, co = c_ref[0, 0] + c_ref[0, 1], c_ref[0, 0] - c_ref[0, 1]
+    ce0, co0 = c_air[0, 0] + c_air[0, 1], c_air[0, 0] - c_air[0, 1]
     le, lo = L[0, 0] + L[0, 1], L[0, 0] - L[0, 1]
     return ChannelResult(
         freqs=freqs, S=S, C=c_ref.real, L=L,
         z_even=float(np.sqrt(le / ce)), z_odd=float(np.sqrt(lo / co)),
+        eeff_even=float(ce / ce0), eeff_odd=float(co / co0),
     )

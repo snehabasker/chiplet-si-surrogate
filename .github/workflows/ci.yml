@@ -7,18 +7,20 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - name: Install
         run: |
           uv venv --python 3.11
-          uv pip install -e ".[dev]"
+          uv pip install -e ".[dev,agent]"
           uv pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Lint
         run: uv run --no-sync ruff check .
       - name: Test
         run: uv run --no-sync pytest -q
+      - name: Agent eval, offline (scripted reference runs through real tools and scorer)
+        run: uv run --no-sync chiplet-si evaluate-agent --check-only --report reports/agent_eval_check_only.json
       - name: Smoke - simulate one design
         run: uv run --no-sync chiplet-si simulate --w 2 --s 2 --t 1 --h 2 --er 3.5 --tand 0.005 --length 2 --at 16

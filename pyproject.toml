@@ -10,6 +10,7 @@ dependencies = ["numpy>=2.0", "scipy>=1.13"]
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 ml = ["torch>=2.4"]
+agent = ["anthropic>=2.22", "httpx>=0.27"]
 
 [project.scripts]
 chiplet-si = "chiplet_si.cli:main"
