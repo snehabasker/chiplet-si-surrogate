@@ -59,6 +59,84 @@ Nyquist. The test uses 30 random scenarios with a random stackup, length and dat
 The surrogate scores a finer 150×150 grid, so a ratio below 1 partly reflects grid
 resolution. All scenarios fall inside the training ranges.
 
+## Simulation assistant (LLM agent, v0.2)
+
+`chiplet-si agent "<question>"` lets an LLM drive the solver through six tools:
+`define_channel`, `simulate_channel`, `check_budget`, `optimize_pitch`, `explain_response`,
+`sweep_parameter`. Its prompt and tools enforce these rules:
+
+- Every number in an answer must come from a tool result.
+- The agent passes only the values the user stated. Every default the tools fill in comes
+  back as `assumed_defaults` and must be named in the answer.
+- Out-of-range geometry produces warnings.
+- `optimize_pitch` returns only designs the solver has re-verified. "Infeasible" is
+  confirmed by a solver grid, not taken from the surrogate.
+- "Why" questions are answered by counterfactual re-simulation: loss is split into
+  dielectric and conductor parts with each turned off in turn, and the predicted
+  even/odd-mode full-transfer frequency is compared with the reported FEXT peak.
+
+The loop is a plain tool-use loop with three backends behind one `AgentRun` record:
+
+- Claude: Messages API, `claude-opus-5-5`, effort `medium`, server-side refusal fallback.
+- Local models: Ollama native tool calling.
+- A scripted backend that replays reference tool calls.
+
+The tools are the local solver running in-process, so a hosted agent runtime would add
+nothing here. A plain loop also lets the eval replay runs offline and deterministically.
+
+### Evaluation (`eval/agent/cases.jsonl`, 13 cases)
+
+The cases cover:
+
+- full and partial specs, including assumed defaults and unit conversion (mils);
+- budget pass/fail, where the truth comes from an independent solver run, not from the
+  agent;
+- optimization, feasible and infeasible;
+- "why" questions;
+- what-if sweeps;
+- out-of-range warnings;
+- two out-of-scope requests that must be declined without tool calls.
+
+The scorer checks tool use, define-parameters (1% tolerance), the budget verdict and
+**grounding**: every number in the answer must match a tool result, or be a percentage
+derived from two of them.
+
+| Run | Prompt | Passed | Grounding | Tool errors |
+|---|---|---|---|---|
+| Scripted reference (`--check-only`, runs in CI) | – | 13/13 | 1.00 | 0 |
+| qwen2.5:7b (local, Ollama) | v1 | 9/13 | 0.97 | 12 |
+| qwen2.5:7b | v2 | 8/13 | 0.96 | 13 |
+| ministral-3:8b (local) | v2 | 5/13 | 0.87 | 3 |
+
+How the small local models fail:
+
+- **ministral-3:8b invents simulation results.** It defined the channel correctly, never
+  called the simulator, and answered "IL 0.82 dB, FEXT −28.1 dB". The grounding check
+  catches this; a keyword check would not.
+- **qwen2.5:7b mis-parses specs.** It invented values for parameters the user did not
+  give, converted mils to µm off by 10×, and read "12 µm copper on 37 µm dielectric" as
+  w = 12, s = 37. It also passed `rate_gtps = 0`, got the error, and gave up.
+
+**Prompt v2 caveat.** v2 added rules for unit conversion, unstated values and optional
+arguments. It fixed two of qwen's failures and broke three others. v2 was written while
+looking at these 13 cases, so it is tuned on them, not held out. With a 7–8B model, prompt
+edits mostly shuffle which cases fail.
+
+A Claude Opus 5.5 run is supported (`--provider anthropic`) but not yet reported.
+
+**Scorer limit.** The rule-based scorer missed a wrong physics sentence: an answer blamed
+16 GHz loss on a mode-beating null at 239 GHz, and it passed every check. Rule checks
+cannot judge the reasoning, so explanations still need an LLM judge or a human reviewer.
+
+```powershell
+uv pip install -e ".[dev,agent]"
+chiplet-si agent "Does a 12 mm organic pair, w 20 um, s 25 um, meet IL < 6 dB at 32 GT/s?" --provider ollama
+chiplet-si evaluate-agent --check-only            # offline, deterministic (CI)
+chiplet-si evaluate-agent --provider ollama --model qwen2.5:7b
+chiplet-si evaluate-agent --provider anthropic    # needs Claude credentials
+chiplet-si evaluate-agent --rescore reports/agent_eval_ollama_qwen2.5-7b_v1.json  # new scorer, no model calls
+```
+
 ## How the physics is checked
 
 - **Field solver vs closed form:** single microstrip Z0 agrees with Hammerstad–Jensen
@@ -104,8 +182,8 @@ python -m pytest; python -m ruff check .
 1. Full-wave validation of selected designs (openEMS; CST Studio Suite Student Edition).
 2. Stripline / embedded RDL cross-sections and microbump transitions.
 3. Surrogate inference in C++ (ONNX Runtime), benchmarked against the solver.
-4. LLM design agent: a written requirement goes in, the agent proposes designs, the solver
-   verifies them and a human approves.
+4. Agent: an MCP server for the tools, a Claude Opus 5.5 eval run, and a human-approval
+   step before a design is accepted.
 5. Time-domain view: eye diagram and crosstalk-induced jitter at the target data rate.
 
 ## License

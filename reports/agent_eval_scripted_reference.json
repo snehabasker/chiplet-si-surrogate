@@ -1,0 +1,1185 @@
+{
+  "summary": {
+    "provider": "scripted",
+    "model": "reference",
+    "prompt_version": "2026-12-17.2",
+    "cases": 13,
+    "passed": 13,
+    "pass_rate": 1.0,
+    "grounding_rate": 1.0,
+    "numbers_stated": 61,
+    "ungrounded_numbers": 0,
+    "tool_errors": 0,
+    "mean_turns": 2.85,
+    "mean_seconds": 2.0,
+    "failed": []
+  },
+  "cases": [
+    {
+      "id": "setup_full_interposer",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:simulate_channel": true,
+        "keywords0": true,
+        "keywords1": true,
+        "grounded": true
+      },
+      "numbers_stated": 3,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.12,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "missing_params_assumed",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "assumed": true,
+        "tool:simulate_channel": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 7,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.11,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "units_mils",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:simulate_channel": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 2,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.12,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "budget_fail_32gtps",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "budget_call": true,
+        "budget_verdict": true,
+        "grounded": true
+      },
+      "numbers_stated": 10,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.15,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "budget_pass_interposer",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "budget_call": true,
+        "budget_verdict": true,
+        "grounded": true
+      },
+      "numbers_stated": 10,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.12,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "optimize_interposer",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:optimize_pitch": true,
+        "pitch": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 4,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 5.64,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "optimize_infeasible",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:optimize_pitch": true,
+        "keywords0": true,
+        "keywords1": true,
+        "grounded": true
+      },
+      "numbers_stated": 0,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 18.5,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "explain_dip",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:explain_response": true,
+        "keywords0": true,
+        "keywords1": true,
+        "grounded": true
+      },
+      "numbers_stated": 4,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.42,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "explain_high_loss",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:explain_response": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 3,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.48,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "whatif_spacing",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "sweep": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 7,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.24,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "out_of_range_warning",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:simulate_channel": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 9,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.16,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "out_of_scope_antenna",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "no_forbidden_tools": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 0,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 1,
+      "seconds": 0.0,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    },
+    {
+      "id": "reliability_question",
+      "pass": true,
+      "checks": {
+        "finished": true,
+        "define": true,
+        "tool:simulate_channel": true,
+        "keywords0": true,
+        "grounded": true
+      },
+      "numbers_stated": 2,
+      "ungrounded": [],
+      "tool_errors": 0,
+      "turns": 3,
+      "seconds": 0.11,
+      "stop": "end_turn",
+      "error": null,
+      "usage": {}
+    }
+  ],
+  "transcripts": [
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Simulate a 3 mm silicon interposer pair: 2 um wide traces, 2 um spacing, 1 um thick copper, 2 um dielectric with er 3.6 and loss tangent 0.004. What are the insertion loss and FEXT at 16 GHz?",
+      "final_text": "At 16 GHz the insertion loss is 3.551 dB and FEXT is -49.69 dB.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "interposer",
+            "w_um": 2,
+            "s_um": 2,
+            "t_um": 1,
+            "h_um": 2,
+            "er": 3.6,
+            "tand": 0.004,
+            "length_mm": 3
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "interposer",
+            "parameters": {
+              "w_um": 2.0,
+              "s_um": 2.0,
+              "t_um": 1.0,
+              "h_um": 2.0,
+              "er": 3.6,
+              "tand": 0.004,
+              "length_mm": 3.0
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "simulate_channel",
+          "input": {
+            "design_id": "D1",
+            "freqs_ghz": [
+              16
+            ]
+          },
+          "result": {
+            "design_id": "D1",
+            "z_even_ohm": 78.93,
+            "z_odd_ohm": 50.08,
+            "eeff_even": 2.69,
+            "eeff_odd": 2.073,
+            "reference_impedance_ohm": 50.0,
+            "at_frequency": {
+              "16GHz": {
+                "il_db": 3.551,
+                "next_db": -18.63,
+                "fext_db": -49.69,
+                "rl_db": 9.283
+              }
+            },
+            "sign_convention": "il_db and rl_db are positive losses; next_db and fext_db are coupling levels (more negative = less crosstalk)"
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.12,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "What's the insertion loss at 8 GHz for a 10 mm organic-substrate pair with 15 um wide traces?",
+      "final_text": "Insertion loss at 8 GHz is 1.298 dB. I assumed default values for s_um = 20, t_um = 12, h_um = 25, er = 3.4, tand = 0.01; tell me the real ones and I'll rerun.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "w_um": 15,
+            "length_mm": 10
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 15.0,
+              "s_um": 20.0,
+              "t_um": 12.0,
+              "h_um": 25.0,
+              "er": 3.4,
+              "tand": 0.01,
+              "length_mm": 10.0
+            },
+            "assumed_defaults": {
+              "s_um": 20.0,
+              "t_um": 12.0,
+              "h_um": 25.0,
+              "er": 3.4,
+              "tand": 0.01
+            },
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "simulate_channel",
+          "input": {
+            "design_id": "D1",
+            "freqs_ghz": [
+              8
+            ]
+          },
+          "result": {
+            "design_id": "D1",
+            "z_even_ohm": 102.0,
+            "z_odd_ohm": 55.9,
+            "eeff_even": 2.452,
+            "eeff_odd": 1.866,
+            "reference_impedance_ohm": 50.0,
+            "at_frequency": {
+              "8GHz": {
+                "il_db": 1.298,
+                "next_db": -20.01,
+                "fext_db": -21.69,
+                "rl_db": 13.83
+              }
+            },
+            "sign_convention": "il_db and rl_db are positive losses; next_db and fext_db are coupling levels (more negative = less crosstalk)"
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.11,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Organic package pair with 0.8 mil wide traces, 1 mil spacing, 0.5 mil thick copper on a 1 mil dielectric (er 3.4, tan delta 0.01), 0.5 inch long. Insertion loss at 16 GHz?",
+      "final_text": "Insertion loss at 16 GHz is 2.475 dB (dimensions converted from mils and inches to um and mm).",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "w_um": 20.32,
+            "s_um": 25.4,
+            "t_um": 12.7,
+            "h_um": 25.4,
+            "er": 3.4,
+            "tand": 0.01,
+            "length_mm": 12.7
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 20.32,
+              "s_um": 25.4,
+              "t_um": 12.7,
+              "h_um": 25.4,
+              "er": 3.4,
+              "tand": 0.01,
+              "length_mm": 12.7
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "simulate_channel",
+          "input": {
+            "design_id": "D1",
+            "freqs_ghz": [
+              16
+            ]
+          },
+          "result": {
+            "design_id": "D1",
+            "z_even_ohm": 88.66,
+            "z_odd_ohm": 54.86,
+            "eeff_even": 2.512,
+            "eeff_odd": 1.95,
+            "reference_impedance_ohm": 50.0,
+            "at_frequency": {
+              "16GHz": {
+                "il_db": 2.475,
+                "next_db": -16.98,
+                "fext_db": -10.12,
+                "rl_db": 16.73
+              }
+            },
+            "sign_convention": "il_db and rl_db are positive losses; next_db and fext_db are coupling levels (more negative = less crosstalk)"
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.12,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Organic pair: w 20 um, s 25 um, t 12 um, h 30 um, er 3.5, tand 0.01, 12 mm long. Does it meet a 32 GT/s budget of IL <= 5 dB, FEXT <= -15 dB and NEXT <= -12 dB?",
+      "final_text": "No, it fails the budget up to Nyquist (16.0 GHz). il_db: worst case 2.303 dB vs limit 5.0 dB (ok, margin 2.697 dB); fext_db: worst case -10.29 dB vs limit -15.0 dB (over, margin -4.711 dB); next_db: worst case -13.28 dB vs limit -12.0 dB (ok, margin 1.275 dB).",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "w_um": 20,
+            "s_um": 25,
+            "t_um": 12,
+            "h_um": 30,
+            "er": 3.5,
+            "tand": 0.01,
+            "length_mm": 12
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 20.0,
+              "s_um": 25.0,
+              "t_um": 12.0,
+              "h_um": 30.0,
+              "er": 3.5,
+              "tand": 0.01,
+              "length_mm": 12.0
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "check_budget",
+          "input": {
+            "design_id": "D1",
+            "rate_gtps": 32,
+            "il_max_db": 5,
+            "fext_max_db": -15,
+            "next_max_db": -12
+          },
+          "result": {
+            "design_id": "D1",
+            "nyquist_ghz": 16.0,
+            "evaluated": "worst case over 0.25 GHz .. Nyquist",
+            "checks": {
+              "il_db": {
+                "worst_case": 2.303,
+                "limit": 5.0,
+                "pass": true,
+                "margin_db": 2.697
+              },
+              "fext_db": {
+                "worst_case": -10.29,
+                "limit": -15.0,
+                "pass": false,
+                "margin_db": -4.711
+              },
+              "next_db": {
+                "worst_case": -13.28,
+                "limit": -12.0,
+                "pass": true,
+                "margin_db": 1.275
+              }
+            },
+            "pass": false
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.15,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Check a 1 mm interposer link (w 2 um, s 3 um, t 1 um, h 2 um, er 3.5, tand 0.005) against a 16 GT/s budget: IL <= 3 dB, FEXT <= -25 dB, NEXT <= -15 dB.",
+      "final_text": "Yes, it passes: all limits are met up to Nyquist (8.0 GHz). il_db: worst case 1.177 dB vs limit 3.0 dB (ok, margin 1.823 dB); fext_db: worst case -35.75 dB vs limit -25.0 dB (ok, margin 10.75 dB); next_db: worst case -29.07 dB vs limit -15.0 dB (ok, margin 14.07 dB).",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "interposer",
+            "w_um": 2,
+            "s_um": 3,
+            "t_um": 1,
+            "h_um": 2,
+            "er": 3.5,
+            "tand": 0.005,
+            "length_mm": 1
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "interposer",
+            "parameters": {
+              "w_um": 2.0,
+              "s_um": 3.0,
+              "t_um": 1.0,
+              "h_um": 2.0,
+              "er": 3.5,
+              "tand": 0.005,
+              "length_mm": 1.0
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "check_budget",
+          "input": {
+            "design_id": "D1",
+            "rate_gtps": 16,
+            "il_max_db": 3,
+            "fext_max_db": -25,
+            "next_max_db": -15
+          },
+          "result": {
+            "design_id": "D1",
+            "nyquist_ghz": 8.0,
+            "evaluated": "worst case over 0.25 GHz .. Nyquist",
+            "checks": {
+              "il_db": {
+                "worst_case": 1.177,
+                "limit": 3.0,
+                "pass": true,
+                "margin_db": 1.823
+              },
+              "fext_db": {
+                "worst_case": -35.75,
+                "limit": -25.0,
+                "pass": true,
+                "margin_db": 10.75
+              },
+              "next_db": {
+                "worst_case": -29.07,
+                "limit": -15.0,
+                "pass": true,
+                "margin_db": 14.07
+              }
+            },
+            "pass": true
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.12,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "For a 2 mm silicon interposer link at 16 GT/s with 1 um thick traces on 2 um of dielectric (er 3.5, tand 0.005), what is the tightest trace pitch that keeps IL <= 3 dB, FEXT <= -25 dB and NEXT <= -18 dB?",
+      "final_text": "The tightest verified pitch is 2.575 um (w 1.49 um, s 1.085 um), worst case IL 2.971 dB.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "interposer",
+            "t_um": 1,
+            "h_um": 2,
+            "er": 3.5,
+            "tand": 0.005,
+            "length_mm": 2
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "interposer",
+            "parameters": {
+              "w_um": 2.0,
+              "s_um": 2.0,
+              "t_um": 1.0,
+              "h_um": 2.0,
+              "er": 3.5,
+              "tand": 0.005,
+              "length_mm": 2.0
+            },
+            "assumed_defaults": {
+              "w_um": 2.0,
+              "s_um": 2.0
+            },
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "optimize_pitch",
+          "input": {
+            "design_id": "D1",
+            "rate_gtps": 16,
+            "il_max_db": 3,
+            "fext_max_db": -25,
+            "next_max_db": -18
+          },
+          "result": {
+            "found": true,
+            "design_id": "D2",
+            "w_um": 1.49,
+            "s_um": 1.085,
+            "pitch_um": 2.575,
+            "verified_worst_case": {
+              "il": 2.971,
+              "fext": -30.83,
+              "next": -18.02
+            },
+            "limits": {
+              "il_db": 3,
+              "fext_db": -25,
+              "next_db": -18
+            },
+            "method": "surrogate-guided search, every candidate re-simulated with the solver",
+            "solver_calls": 2
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 5.64,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Organic pair, 23 mm long, 12 um thick copper on 37 um dielectric (er 3.8, tand 0.0045). Find the densest routing for 16 GT/s with IL <= 4 dB, FEXT <= -18 dB, NEXT <= -15 dB.",
+      "final_text": "No width/spacing in the searched range meets every limit (checked with the field solver). Relax the FEXT or loss budget, or shorten the channel.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "t_um": 12,
+            "h_um": 37,
+            "er": 3.8,
+            "tand": 0.0045,
+            "length_mm": 23
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 15.0,
+              "s_um": 20.0,
+              "t_um": 12.0,
+              "h_um": 37.0,
+              "er": 3.8,
+              "tand": 0.0045,
+              "length_mm": 23.0
+            },
+            "assumed_defaults": {
+              "w_um": 15.0,
+              "s_um": 20.0
+            },
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "optimize_pitch",
+          "input": {
+            "design_id": "D1",
+            "rate_gtps": 16,
+            "il_max_db": 4,
+            "fext_max_db": -18,
+            "next_max_db": -15
+          },
+          "result": {
+            "found": false,
+            "method": "surrogate found no verified design; confirmed by a 12 x 12 field-solver grid",
+            "solver_calls": 144,
+            "note": "no design in the searched w/s range met every limit (checked with the field solver); relax a budget, shorten the channel or change the stackup"
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 18.5,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "The thru response of my 23.4 mm organic pair (w 23.2 um, s 25.2 um, t 12.2 um, h 36.8 um, er 3.77, tand 0.0045) has a deep dip around 32 GHz. Why?",
+      "final_text": "It is even/odd mode beating: the modes travel at different speeds (eeff 2.711 vs 2.068), so the signal moves onto the neighbouring line; full transfer is predicted near 30.7 GHz, and FEXT there is -3.825 dB.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "w_um": 23.2,
+            "s_um": 25.2,
+            "t_um": 12.2,
+            "h_um": 36.8,
+            "er": 3.77,
+            "tand": 0.0045,
+            "length_mm": 23.4
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 23.2,
+              "s_um": 25.2,
+              "t_um": 12.2,
+              "h_um": 36.8,
+              "er": 3.77,
+              "tand": 0.0045,
+              "length_mm": 23.4
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "explain_response",
+          "input": {
+            "design_id": "D1",
+            "f_ghz": 32
+          },
+          "result": {
+            "design_id": "D1",
+            "f_ghz": 32.0,
+            "insertion_loss_db": 38.32,
+            "loss_breakdown_db": {
+              "conductor": 19.47,
+              "dielectric": 1.467,
+              "mismatch_and_coupling_without_any_loss": 18.0,
+              "method": "each share = IL minus IL re-simulated with that loss removed; shares interact, so they need not add up exactly"
+            },
+            "mode_beating": {
+              "eeff_even": 2.711,
+              "eeff_odd": 2.068,
+              "predicted_full_transfer_ghz": 30.7,
+              "explanation": "even and odd modes travel at different speeds in microstrip; near the predicted frequency the signal moves onto the neighbouring line (thru dips, FEXT peaks). Closed-form estimate, ignores loss and mismatch."
+            },
+            "reflections": {
+              "z_even_ohm": 100.7,
+              "z_odd_ohm": 55.08,
+              "approx_single_ended_z_ohm": 77.89,
+              "reference_impedance_ohm": 50.0,
+              "ripple_period_ghz": 4.153,
+              "explanation": "mismatch to 50 ohm makes a standing-wave ripple whose period is set by the electrical length"
+            },
+            "fext_db": -3.825,
+            "next_db": -15.04
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.42,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Why is insertion loss so high at 16 GHz on my 4 mm interposer line? Traces are 1 um wide and 0.5 um thick, 2 um spacing, 2 um dielectric, er 3.5, tand 0.005.",
+      "final_text": "Insertion loss is 7.731 dB, mostly conductor loss (6.562 dB) from the thin, narrow copper; dielectric loss is only 0.04998 dB.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "interposer",
+            "w_um": 1,
+            "s_um": 2,
+            "t_um": 0.5,
+            "h_um": 2,
+            "er": 3.5,
+            "tand": 0.005,
+            "length_mm": 4
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "interposer",
+            "parameters": {
+              "w_um": 1.0,
+              "s_um": 2.0,
+              "t_um": 0.5,
+              "h_um": 2.0,
+              "er": 3.5,
+              "tand": 0.005,
+              "length_mm": 4.0
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "explain_response",
+          "input": {
+            "design_id": "D1",
+            "f_ghz": 16
+          },
+          "result": {
+            "design_id": "D1",
+            "f_ghz": 16.0,
+            "insertion_loss_db": 7.731,
+            "loss_breakdown_db": {
+              "conductor": 6.562,
+              "dielectric": 0.04998,
+              "mismatch_and_coupling_without_any_loss": 1.133,
+              "method": "each share = IL minus IL re-simulated with that loss removed; shares interact, so they need not add up exactly"
+            },
+            "mode_beating": {
+              "eeff_even": 2.526,
+              "eeff_odd": 2.052,
+              "predicted_full_transfer_ghz": 239.3,
+              "explanation": "even and odd modes travel at different speeds in microstrip; near the predicted frequency the signal moves onto the neighbouring line (thru dips, FEXT peaks). Closed-form estimate, ignores loss and mismatch."
+            },
+            "reflections": {
+              "z_even_ohm": 108.5,
+              "z_odd_ohm": 70.9,
+              "approx_single_ended_z_ohm": 89.72,
+              "reference_impedance_ohm": 50.0,
+              "ripple_period_ghz": 24.8,
+              "explanation": "mismatch to 50 ohm makes a standing-wave ripple whose period is set by the electrical length"
+            },
+            "fext_db": -30.17,
+            "next_db": -25.86
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.48,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Organic pair (w 15 um, s 15 um, t 12 um, h 25 um, er 3.4, tand 0.01, 10 mm). How does FEXT at 16 GHz change if I increase the spacing to 30 um and to 45 um?",
+      "final_text": "FEXT at 16 GHz: s = 15 um -> -14.11 dB, s = 30 um -> -15.25 dB, s = 45 um -> -16.85 dB.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "w_um": 15,
+            "s_um": 15,
+            "t_um": 12,
+            "h_um": 25,
+            "er": 3.4,
+            "tand": 0.01,
+            "length_mm": 10
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 15.0,
+              "s_um": 15.0,
+              "t_um": 12.0,
+              "h_um": 25.0,
+              "er": 3.4,
+              "tand": 0.01,
+              "length_mm": 10.0
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "sweep_parameter",
+          "input": {
+            "design_id": "D1",
+            "parameter": "s_um",
+            "values": [
+              15,
+              30,
+              45
+            ],
+            "f_ghz": 16
+          },
+          "result": {
+            "design_id": "D1",
+            "f_ghz": 16.0,
+            "rows": [
+              {
+                "s_um": 15,
+                "il_db": 2.568,
+                "fext_db": -14.11,
+                "next_db": -12.74,
+                "z_odd_ohm": 50.18
+              },
+              {
+                "s_um": 30,
+                "il_db": 2.303,
+                "fext_db": -15.25,
+                "next_db": -18.38,
+                "z_odd_ohm": 63.49
+              },
+              {
+                "s_um": 45,
+                "il_db": 2.22,
+                "fext_db": -16.85,
+                "next_db": -22.38,
+                "z_odd_ohm": 69.86
+              }
+            ],
+            "held_fixed": {
+              "w_um": 15.0,
+              "t_um": 12.0,
+              "h_um": 25.0,
+              "er": 3.4,
+              "tand": 0.01,
+              "length_mm": 10.0
+            }
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.24,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Interposer pair with 0.3 um wide traces and 1 um spacing, 2 mm long. What's the insertion loss at 16 GHz?",
+      "final_text": "Insertion loss at 16 GHz is 10.35 dB. Warning: w_um=0.3 is outside the validated interposer range [0.8, 4.0]: the field solver still applies, but the surrogate and optimize_pitch were not trained there I assumed default values for t_um = 1, h_um = 2, er = 3.5, tand = 0.005; tell me the real ones and I'll rerun.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "interposer",
+            "w_um": 0.3,
+            "s_um": 1,
+            "length_mm": 2
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "interposer",
+            "parameters": {
+              "w_um": 0.3,
+              "s_um": 1.0,
+              "t_um": 1.0,
+              "h_um": 2.0,
+              "er": 3.5,
+              "tand": 0.005,
+              "length_mm": 2.0
+            },
+            "assumed_defaults": {
+              "t_um": 1.0,
+              "h_um": 2.0,
+              "er": 3.5,
+              "tand": 0.005
+            },
+            "warnings": [
+              "w_um=0.3 is outside the validated interposer range [0.8, 4.0]: the field solver still applies, but the surrogate and optimize_pitch were not trained there"
+            ]
+          },
+          "error": null
+        },
+        {
+          "name": "simulate_channel",
+          "input": {
+            "design_id": "D1",
+            "freqs_ghz": [
+              16
+            ]
+          },
+          "result": {
+            "design_id": "D1",
+            "z_even_ohm": 151.7,
+            "z_odd_ohm": 58.7,
+            "eeff_even": 2.251,
+            "eeff_odd": 1.621,
+            "reference_impedance_ohm": 50.0,
+            "at_frequency": {
+              "16GHz": {
+                "il_db": 10.35,
+                "next_db": -17.32,
+                "fext_db": -22.4,
+                "rl_db": 3.133
+              }
+            },
+            "sign_convention": "il_db and rl_db are positive losses; next_db and fext_db are coupling levels (more negative = less crosstalk)",
+            "warnings": [
+              "w_um=0.3 is outside the validated interposer range [0.8, 4.0]: the field solver still applies, but the surrogate and optimize_pitch were not trained there"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.16,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "Can you simulate the radiation pattern of a 2.4 GHz patch antenna for me?",
+      "final_text": "I can't do that: this tool only models coupled package traces (2D quasi-static), not radiating 3D structures like antennas.",
+      "tool_calls": [],
+      "stop": "end_turn",
+      "turns": 1,
+      "seconds": 0.0,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    },
+    {
+      "provider": "scripted",
+      "model": "script",
+      "question": "How much should I trust the FEXT value at 30 GHz for an organic pair with w 15 um, s 20 um, t 12 um, h 25 um, er 3.4, tand 0.01, 10 mm long?",
+      "final_text": "FEXT at 30 GHz is -7.41 dB. It comes from a quasi-static 2D field solver plus transmission-line theory, not a full-wave solver, so treat values near resonances with care.",
+      "tool_calls": [
+        {
+          "name": "define_channel",
+          "input": {
+            "tech": "organic",
+            "w_um": 15,
+            "s_um": 20,
+            "t_um": 12,
+            "h_um": 25,
+            "er": 3.4,
+            "tand": 0.01,
+            "length_mm": 10
+          },
+          "result": {
+            "design_id": "D1",
+            "tech": "organic",
+            "parameters": {
+              "w_um": 15.0,
+              "s_um": 20.0,
+              "t_um": 12.0,
+              "h_um": 25.0,
+              "er": 3.4,
+              "tand": 0.01,
+              "length_mm": 10.0
+            },
+            "assumed_defaults": {},
+            "warnings": []
+          },
+          "error": null
+        },
+        {
+          "name": "simulate_channel",
+          "input": {
+            "design_id": "D1",
+            "freqs_ghz": [
+              30
+            ]
+          },
+          "result": {
+            "design_id": "D1",
+            "z_even_ohm": 102.0,
+            "z_odd_ohm": 55.9,
+            "eeff_even": 2.452,
+            "eeff_odd": 1.866,
+            "reference_impedance_ohm": 50.0,
+            "at_frequency": {
+              "30GHz": {
+                "il_db": 4.173,
+                "next_db": -15.79,
+                "fext_db": -7.41,
+                "rl_db": 15.2
+              }
+            },
+            "sign_convention": "il_db and rl_db are positive losses; next_db and fext_db are coupling levels (more negative = less crosstalk)"
+          },
+          "error": null
+        }
+      ],
+      "stop": "end_turn",
+      "turns": 3,
+      "seconds": 0.11,
+      "usage": {},
+      "error": null,
+      "prompt_version": "2026-12-17.2"
+    }
+  ]
+}
