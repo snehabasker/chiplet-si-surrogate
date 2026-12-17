@@ -1,5 +1,7 @@
 # chiplet-si-surrogate
 
+[![CI](https://github.com/snehabasker/chiplet-si-surrogate/actions/workflows/ci.yml/badge.svg)](https://github.com/snehabasker/chiplet-si-surrogate/actions/workflows/ci.yml)
+
 AI-accelerated signal-integrity design of chiplet die-to-die interconnects.
 
 A field solver computes S-parameters for coupled package traces. A neural surrogate learns
