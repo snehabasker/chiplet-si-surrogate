@@ -98,15 +98,48 @@ The cases cover:
 - two out-of-scope requests that must be declined without tool calls.
 
 The scorer checks tool use, define-parameters (1% tolerance), the budget verdict and
-**grounding**: every number in the answer must match a tool result, or be a percentage
-derived from two of them.
+**grounding**: every number in the answer must be traceable to the tools. Two rules
+are reported:
 
-| Run | Prompt | Passed | Grounding | Tool errors |
+- **Strict:** a number must equal a tool result, input or question value, or be a
+  percentage of two of them.
+- **Derived:** this decides pass/fail. It also accepts:
+  - a tool value rounded to the precision it is written with;
+  - the band edges, and Nyquist (rate/2);
+  - a difference of two numbers that are both stated in the same answer and both
+    grounded (margins, deltas).
+
+The derived rule is weaker evidence. On Claude's long answers it would let a random
+two-decimal number through 29% of the time, against 10% for the strict rule. That is why
+both are shown.
+
+| Run | Prompt | Passed (strict) | Grounding (strict) | Tool errors |
 |---|---|---|---|---|
-| Scripted reference (`--check-only`, runs in CI) | – | 13/13 | 1.00 | 0 |
-| qwen2.5:7b (local, Ollama) | v1 | 9/13 | 0.97 | 12 |
-| qwen2.5:7b | v2 | 8/13 | 0.96 | 13 |
-| ministral-3:8b (local) | v2 | 5/13 | 0.87 | 3 |
+| Scripted reference (`--check-only`, runs in CI) | – | 13/13 (13/13) | 1.00 (1.00) | 0 |
+| **Claude Opus 5.5** (effort medium) | v2 | **13/13** (9/13) | 1.00 (0.96) | 0 |
+| qwen2.5:7b (local, Ollama) | v1 | 9/13 (9/13) | 0.97 (0.97) | 12 |
+| qwen2.5:7b | v2 | 8/13 (8/13) | 0.96 (0.96) | 13 |
+| ministral-3:8b (local) | v2 | 5/13 (5/13) | 0.87 (0.87) | 3 |
+
+**Claude Opus 5.5** made no tool errors. Each answer took 11.8 s on average, and the whole
+run cost about US$0.74 (120k input and 13k output tokens).
+
+- **First scoring: 7/13.** All six failures were grounding flags, and I read all 18
+  flagged numbers. None was invented:
+  - 5 were list markers ("2. **Port mismatch**");
+  - 1 was a formula ("goes up roughly as 1/length");
+  - the rest were correct arithmetic on tool results (a 5.83 dB margin, FEXT deltas
+    between sweep points), Nyquist (8 GHz for 16 GT/s) or a rounded value ("about −13 dB"
+    for −13.3).
+- **Scorer changes after that run.** List markers and formulas are no longer counted, and
+  the derived rule was added. This happened after seeing the run, so treat 13/13 as
+  "checked by hand", not as a blind score.
+- **The local models' scores did not move.** Every number known to be invented still
+  fails, including ministral's "0.82 dB / −28.1 dB" (now a regression test).
+- **Its explanations are physically right where qwen's was not.** For the 16 GHz loss
+  question, Claude ruled out mode beating (predicted only near 239 GHz) and attributed
+  6.56 of the 7.73 dB to conductor loss. For the 32 GHz dip, it matched the dip to the
+  predicted full transfer at 30.7 GHz, where FEXT is −3.8 dB.
 
 How the small local models fail:
 
@@ -122,10 +155,8 @@ arguments. It fixed two of qwen's failures and broke three others. v2 was writte
 looking at these 13 cases, so it is tuned on them, not held out. With a 7–8B model, prompt
 edits mostly shuffle which cases fail.
 
-A Claude Opus 5.5 run is supported (`--provider anthropic`) but not yet reported.
-
-**Scorer limit.** The rule-based scorer missed a wrong physics sentence: an answer blamed
-16 GHz loss on a mode-beating null at 239 GHz, and it passed every check. Rule checks
+**Scorer limit.** The rule-based scorer missed a wrong physics sentence: a qwen answer
+blamed 16 GHz loss on a mode-beating null at 239 GHz, and it passed every check. Rule checks
 cannot judge the reasoning, so explanations still need an LLM judge or a human reviewer.
 
 ```powershell
@@ -182,8 +213,9 @@ python -m pytest; python -m ruff check .
 1. Full-wave validation of selected designs (openEMS; CST Studio Suite Student Edition).
 2. Stripline / embedded RDL cross-sections and microbump transitions.
 3. Surrogate inference in C++ (ONNX Runtime), benchmarked against the solver.
-4. Agent: an MCP server for the tools, a Claude Opus 5.5 eval run, and a human-approval
-   step before a design is accepted.
+4. Agent: an MCP server for the tools, held-out eval cases (the current 13 were used to
+   tune prompt and scorer), an LLM judge for explanations, and a human-approval step
+   before a design is accepted.
 5. Time-domain view: eye diagram and crosstalk-induced jitter at the target data rate.
 
 ## License

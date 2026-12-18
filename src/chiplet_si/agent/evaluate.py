@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .loop import AgentRun, ToolCall
 from .prompts import PROMPT_VERSION
-from .tools import TECH_DEFAULTS, Session
+from .tools import F_MAX_GHZ, F_MIN_GHZ, TECH_DEFAULTS, Session
 
 CASES_PATH = Path("eval/agent/cases.jsonl")
 # Whole numbers only; "2D" / "3D" are not numeric claims.
@@ -69,19 +69,73 @@ def _is_ratio(pct: float, known: list[float]) -> bool:
     return any(abs(100 * a / b - pct) <= 1.0 for a in vals for b in vals if a <= b)
 
 
-def grounding(run: AgentRun) -> tuple[int, list[float]]:
-    """(numbers stated, numbers not found in tool results/inputs or the question).
+# Not numeric claims: ordered-list markers ("2. **Port mismatch**") and formula
+# coefficients ("goes up roughly as 1/length").
+_LIST_MARKER = re.compile(r"(?m)^\s*\d+[.)]\s")
+_FORMULA = re.compile(r"(?<![\d.])\d+\s*/\s*[A-Za-z]")
 
-    A percentage may also be derived: 100 * a / b of two known numbers (within one point).
-    """
-    stated = _numbers_in(run.final_text)
-    pcts = {float(m) for m in _PCT.findall(run.final_text)}
+
+def _claim_text(text: str) -> str:
+    return _FORMULA.sub(" ", _LIST_MARKER.sub(" ", text))
+
+
+def _known(run: AgentRun) -> list[float]:
     known = _numbers_in(run.question)
     for c in run.tool_calls:
         known += _numbers_in(c.input) + _numbers_in(c.result) + _numbers_in(c.error or "")
-    ungrounded = [x for x in stated if not any(_close(x, k) for k in known)
-                  and not (x in pcts and _is_ratio(x, known))]
-    return len(stated), ungrounded
+    return known
+
+
+def _precision_tol(token: str) -> float:
+    """Half a unit in the last written digit: "13" covers 12.5..13.5, "2.74" covers +-0.005."""
+    places = len(token.split(".")[1]) if "." in token else 0
+    return max(0.5 * 10 ** -places, 0.051)
+
+
+def grounding(run: AgentRun, derived: bool = True) -> tuple[int, list[float]]:
+    """(numbers stated, numbers not traceable to the tools, their inputs or the question).
+
+    strict (derived=False): a number must equal a known one (1% / 0.051), or be a
+    percentage 100*a/b of two known numbers (within one point).
+    derived (default, used for pass/fail) additionally accepts
+      * a known number rounded to the precision it is written with ("about 13 dB" for 13.3),
+      * the analysis band edges and Nyquist (rate/2) of any rate passed to a tool,
+      * a difference |a| - |b| where a and b are BOTH stated in the same answer and are
+        themselves grounded (margins, deltas: "-30.83 dB vs a -25 dB limit, margin 5.83").
+    The derived rule is weaker evidence: on long answers it admits a random two-decimal
+    number about 3x as often as the strict one, which is why both rates are reported.
+    """
+    text = _claim_text(run.final_text)
+    tokens = [m.group() for m in _NUM.finditer(text)]
+    pcts = {float(m) for m in _PCT.findall(text)}
+    known = _known(run)
+
+    def strict_ok(x: float) -> bool:
+        return any(_close(x, k) for k in known) or (x in pcts and _is_ratio(x, known))
+
+    if not derived:
+        return len(tokens), [float(t) for t in tokens if not strict_ok(float(t))]
+
+    extra = [F_MIN_GHZ, F_MAX_GHZ] + [
+        float(c.input["rate_gtps"]) / 2 for c in run.tool_calls
+        if isinstance(c.input.get("rate_gtps"), int | float) and c.input["rate_gtps"] > 0]
+    pool = known + extra
+
+    def direct_ok(x: float, tok: str) -> bool:
+        t = _precision_tol(tok)
+        return strict_ok(x) or any(abs(abs(x) - abs(k)) <= max(t, 0.01 * abs(k)) for k in pool)
+
+    grounded_stated = [abs(float(t)) for t in tokens if direct_ok(float(t), t)]
+    ungrounded = []
+    for tok in tokens:
+        x = float(tok)
+        if direct_ok(x, tok):
+            continue
+        t = _precision_tol(tok) + 1e-9
+        if any(abs(abs(x) - abs(a - b)) <= t for a in grounded_stated for b in grounded_stated):
+            continue
+        ungrounded.append(x)
+    return len(tokens), ungrounded
 
 
 def _ok_calls(run: AgentRun, name: str) -> list:
@@ -160,12 +214,20 @@ def score_case(case: dict, run: AgentRun) -> dict:
         checks[f"keywords{i}"] = any(k in text for k in group)
 
     n_stated, ungrounded = grounding(run)
+    _, ungrounded_strict = grounding(run, derived=False)
     checks["grounded"] = not ungrounded
     return {"id": case["id"], "pass": all(checks.values()), "checks": checks,
             "numbers_stated": n_stated, "ungrounded": ungrounded,
+            "ungrounded_strict": ungrounded_strict,
             "tool_errors": sum(1 for c in run.tool_calls if c.error),
             "turns": run.turns, "seconds": run.seconds, "stop": run.stop, "error": run.error,
             "usage": run.usage}
+
+
+def _passes_strict(s: dict) -> bool:
+    """Same checks, but grounding judged by the strict rule."""
+    others = all(v for k, v in s["checks"].items() if k != "grounded")
+    return others and not s.get("ungrounded_strict", s["ungrounded"])
 
 
 def summarize(scored: list[dict], provider: str, model: str,
@@ -173,11 +235,14 @@ def summarize(scored: list[dict], provider: str, model: str,
     n = len(scored)
     stated = sum(s["numbers_stated"] for s in scored)
     ungrounded = sum(len(s["ungrounded"]) for s in scored)
+    strict = sum(len(s.get("ungrounded_strict", s["ungrounded"])) for s in scored)
     return {
         "provider": provider, "model": model, "prompt_version": prompt_version,
         "cases": n, "passed": sum(s["pass"] for s in scored),
         "pass_rate": round(sum(s["pass"] for s in scored) / n, 3) if n else 0.0,
         "grounding_rate": round(1 - ungrounded / stated, 3) if stated else 1.0,
+        "grounding_rate_strict": round(1 - strict / stated, 3) if stated else 1.0,
+        "passed_strict": sum(_passes_strict(s) for s in scored),
         "numbers_stated": stated, "ungrounded_numbers": ungrounded,
         "tool_errors": sum(s["tool_errors"] for s in scored),
         "mean_turns": round(sum(s["turns"] for s in scored) / n, 2) if n else 0.0,

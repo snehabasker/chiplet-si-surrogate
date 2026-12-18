@@ -276,3 +276,46 @@ def test_rescore_refuses_transcripts_without_a_case():
               "transcripts": [run.to_dict()]}
     with pytest.raises(ValueError, match="without a matching case"):
         rescore(report, list(CASES.values()))
+
+
+# ---------------------------------------------------------------- derived grounding
+
+def _sim_call(**result):
+    return ToolCall("simulate_channel", {"design_id": "D1", "rate_gtps": 16}, result=result)
+
+
+def test_list_markers_and_formula_coefficients_are_not_claims():
+    run = _run("why?", "Causes:\n1. **Mode speed.**\n2. **Ports.** It scales as 1/length.",
+               [_sim_call(fext_db=-7.41)])
+    assert grounding(run)[1] == [] and grounding(run, derived=False)[1] == []
+
+
+def test_rounding_is_judged_at_the_written_precision():
+    call = _sim_call(fext_db=-13.3, il_db=0.86)
+    assert grounding(_run("q", "About -13 dB of FEXT.", [call]))[1] == []
+    assert grounding(_run("q", "IL is 0.72 dB.", [call]))[1] == [0.72]  # 0.14 off: not rounding
+
+
+def test_difference_needs_both_operands_stated_and_grounded():
+    call = _sim_call(fext_db=-30.83)
+    ok = _run("limit -25 dB", "FEXT is -30.83 dB against a -25 dB limit: 5.83 dB margin.", [call])
+    assert grounding(ok)[1] == []
+    assert grounding(ok, derived=False)[1] == [5.83]  # strict rule cannot verify it
+    unstated = _run("limit -25 dB", "The margin is 5.83 dB.", [call])
+    assert grounding(unstated)[1] == [5.83]
+
+
+def test_nyquist_and_band_edges_are_known():
+    run = _run("16 GT/s", "Worst case from 0.25 GHz up to Nyquist (8 GHz).", [_sim_call()])
+    assert grounding(run)[1] == []
+
+
+def test_invented_results_without_a_simulation_stay_ungrounded():
+    """Regression: ministral-3:8b answered IL/FEXT without ever calling simulate_channel."""
+    define = ToolCall("define_channel", {"tech": "interposer", "w_um": 2, "s_um": 2},
+                      result={"design_id": "D1", "parameters": {"w_um": 2.0, "s_um": 2.0,
+                              "t_um": 1.0, "h_um": 2.0, "er": 3.6, "tand": 0.004,
+                              "length_mm": 3.0}, "assumed_defaults": {}, "warnings": []})
+    run = _run("3 mm, w 2 um, s 2 um, er 3.6, tand 0.004, IL and FEXT at 16 GHz?",
+               "Insertion loss at 16 GHz: 0.82 dB. FEXT at 16 GHz: -28.1 dB.", [define])
+    assert grounding(run)[1] == [0.82, -28.1]
