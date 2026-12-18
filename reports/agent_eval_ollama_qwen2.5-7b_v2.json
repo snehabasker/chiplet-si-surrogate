@@ -7,6 +7,8 @@
     "passed": 8,
     "pass_rate": 0.615,
     "grounding_rate": 0.959,
+    "grounding_rate_strict": 0.959,
+    "passed_strict": 8,
     "numbers_stated": 121,
     "ungrounded_numbers": 5,
     "tool_errors": 13,
@@ -44,6 +46,7 @@
       },
       "numbers_stated": 7,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 1,
       "turns": 3,
       "seconds": 13.79,
@@ -67,6 +70,7 @@
       },
       "numbers_stated": 10,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 1,
       "turns": 3,
       "seconds": 15.13,
@@ -92,6 +96,10 @@
         -0.35,
         -0.35
       ],
+      "ungrounded_strict": [
+        -0.35,
+        -0.35
+      ],
       "tool_errors": 1,
       "turns": 3,
       "seconds": 10.7,
@@ -114,6 +122,7 @@
       },
       "numbers_stated": 15,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 0,
       "turns": 4,
       "seconds": 14.37,
@@ -136,6 +145,7 @@
       },
       "numbers_stated": 8,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 1,
       "turns": 5,
       "seconds": 14.21,
@@ -159,6 +169,7 @@
       },
       "numbers_stated": 10,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 4,
       "turns": 4,
       "seconds": 29.37,
@@ -184,6 +195,9 @@
       "ungrounded": [
         3.7
       ],
+      "ungrounded_strict": [
+        3.7
+      ],
       "tool_errors": 1,
       "turns": 3,
       "seconds": 88.96,
@@ -207,6 +221,7 @@
       },
       "numbers_stated": 10,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 1,
       "turns": 4,
       "seconds": 14.07,
@@ -229,6 +244,7 @@
       },
       "numbers_stated": 10,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 0,
       "turns": 4,
       "seconds": 19.08,
@@ -251,6 +267,7 @@
       },
       "numbers_stated": 12,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 1,
       "turns": 4,
       "seconds": 12.22,
@@ -276,6 +293,10 @@
         0.45,
         0.45
       ],
+      "ungrounded_strict": [
+        0.45,
+        0.45
+      ],
       "tool_errors": 1,
       "turns": 3,
       "seconds": 11.46,
@@ -297,6 +318,7 @@
       },
       "numbers_stated": 0,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 0,
       "turns": 1,
       "seconds": 1.46,
@@ -319,6 +341,7 @@
       },
       "numbers_stated": 4,
       "ungrounded": [],
+      "ungrounded_strict": [],
       "tool_errors": 1,
       "turns": 4,
       "seconds": 13.68,
